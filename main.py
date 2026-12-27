@@ -1,4 +1,5 @@
 import argparse
+from models import *
 from reader import line_counter
 from analyzer import word_counter
 
@@ -18,3 +19,6 @@ if __name__ == "__main__":
     print(number_of_lines)
     most_common_words = word_counter(args.input)
     print(most_common_words)
+    s = TextStats(lines_count=3, word_counter=Counter({"a": 2}))
+    print(s)
+    print(s.lines_count)
