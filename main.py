@@ -1,24 +1,21 @@
 import argparse
-from models import *
-from reader import line_counter
+from models import TextStats
+from reader import line_counter, iter_line
 from analyzer import word_counter
+from reporter import write_html_report
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--input")
-parser.add_argument("--output")
-parser.add_argument("--top")
+parser.add_argument("--input", required=True)
+parser.add_argument("--output", default="HTML/report.html")
+parser.add_argument("--top", type=int, default=5)
 
 args = parser.parse_args()
 
-print(args.input)
-print(args.output)
-print(args.top)
-
 if __name__ == "__main__":
-    number_of_lines = line_counter(args.input)
-    print(number_of_lines)
-    most_common_words = word_counter(args.input)
-    print(most_common_words)
-    s = TextStats(lines_count=3, word_counter=Counter({"a": 2}))
-    print(s)
+    lines = list(iter_line(args.input))
+    s = TextStats(lines_count=line_counter(args.input, lines),
+                  word_counter=word_counter(args.input, lines))
+    print(s.word_counter)
     print(s.lines_count)
+
+    write_html_report(s, args.top, args.output)

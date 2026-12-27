@@ -2,10 +2,14 @@ import reader as r
 import collections
 
 
-def word_counter(path):
+def word_counter(path: str, lines=None):
     most_common = collections.Counter()
+    if lines is None:
+        source = r.iter_line(path)
+    else:
+        source = lines
 
-    for line in r.iter_line(path):
+    for line in source:
         words = line.split()
         clean_words = []
         for word in words:

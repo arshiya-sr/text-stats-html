@@ -17,8 +17,12 @@ def iter_line(path: str):
             yield line
 
 
-def line_counter(path: str):
+def line_counter(path: str, lines=None):
     lines_count = 0
-    for line in iter_line(path):
+    if lines is None:
+        source = iter_line(path)
+    else:
+        source = lines
+    for line in source:
         lines_count += 1
     return lines_count
