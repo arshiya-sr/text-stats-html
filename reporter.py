@@ -13,7 +13,7 @@ def write_html_report(stats, top, output_path):
     unpacked_rows = []
     for index, (row_head, row_data) in enumerate(rows):
         unpacked_rows.append(
-            f'<tr class="table_row"><th class="table_head">{index + 1}. {row_head}:</th><td class="table_data">{row_data} times</td></tr>')
+            f'<tr class="table-row"><th class="table-head">{index + 1}. {row_head}:</th><td class="table-data">{row_data} times</td></tr>')
 
     lines_count = stats.lines_count
     rows_code = "\n\t\t\t\t\t".join(unpacked_rows)
@@ -24,6 +24,9 @@ def write_html_report(stats, top, output_path):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text stat</title>
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
 </head>
 
 <body>
@@ -33,7 +36,7 @@ def write_html_report(stats, top, output_path):
     <main class="main">
         <section class="lines-count-section">
             <div class="container">
-                <p class="lines-count">{lines_count}</p>
+                <p class="lines-count">{lines_count} Lines</p>
             </div>
         </section>
         <section class="top-words-section">
