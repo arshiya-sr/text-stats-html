@@ -78,12 +78,3 @@ body {
     color: var(--Steel-blue);
     transform: scale(1.05) translateY(-3px)
 }
-
-/* 768px = 48rem */
-@media screen and (min-width: 48rem) {
-    .main {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-around;
-    }
-}
