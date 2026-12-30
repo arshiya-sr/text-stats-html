@@ -15,7 +15,5 @@ if __name__ == "__main__":
     lines = list(iter_line(args.input))
     s = TextStats(lines_count=line_counter(args.input, lines),
                   word_counter=word_counter(args.input, lines))
-    print(s.word_counter)
-    print(s.lines_count)
 
     write_html_report(s, args.top, args.output)
