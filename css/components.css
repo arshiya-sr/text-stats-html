@@ -60,13 +60,13 @@ body {
 .top-words-table {
     border: 2px solid var(--Table-border);
     background-color: var(--Card-bg);
-    width: clamp(150px, 150px + 10vw, 230px);
+    width: clamp(150px, 150px + 20vw, 800px);
     border-radius: var(--radius-lg);
     padding: var(--space-md);
 }
 
 .table-head {
-    margin-inline-end: var(--space-lg);
+    margin-inline-end: clamp(4rem, 4rem + 10vw, 10rem);
 }
 
 .table-data {
